@@ -298,7 +298,15 @@
       }
     },
     "%1$@ failed" : {
-      "comment" : "Next sensor row value after it reported a failure (1: sensor name)"
+      "comment" : "Next sensor row value after it reported a failure (1: sensor name)",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ mislukt"
+          }
+        }
+      }
     },
     "%1$@ is connected to the sensor directly and does not need the %2$@ app. A sensor works with only one app at a time, so it will take readings away for as long as it is on this phone. Delete it, or offload it under Settings, General, iPhone Storage." : {
       "comment" : "Body of the settings warning when a Dexcom app is installed in direct mode (1: appName, 2: Dexcom app name)",
@@ -345,13 +353,37 @@
       }
     },
     "%1$@ takes over now, even if it is still warming up." : {
-      "comment" : "Message of the stop confirmation with a next sensor paired (1: its name)"
+      "comment" : "Message of the stop confirmation with a next sensor paired (1: its name)",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ neemt het nu over, ook als hij nog aan het opwarmen is."
+          }
+        }
+      }
     },
     "%1$@ takes over once warmed up" : {
-      "comment" : "Next sensor row value before its first reading (1: sensor name)"
+      "comment" : "Next sensor row value before its first reading (1: sensor name)",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ neemt het over na het opwarmen"
+          }
+        }
+      }
     },
     "%1$@ warming up" : {
-      "comment" : "Next sensor row value while it warms up (1: sensor name)"
+      "comment" : "Next sensor row value while it warms up (1: sensor name)",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ warmt op"
+          }
+        }
+      }
     },
     "%1$@ will let go of the sensor and read through the Dexcom app's session again. Glucose and sensor alerts then come from the Dexcom app, and %1$@ stops uploading to Dexcom Share. You can pair directly again later with the sensor's code." : {
       "comment" : "Message of the confirmation for switching back to the Dexcom app's session (1: appName)",
@@ -559,7 +591,15 @@
       }
     },
     "After You Calibrate" : {
-      "comment" : "Calibration after-page: navigation title and header text"
+      "comment" : "Calibration after-page: navigation title and header text",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Na het kalibreren"
+          }
+        }
+      }
     },
     "Alerts" : {
       "comment" : "Navigation title of the alerts hand-off page",
@@ -2511,13 +2551,37 @@
       }
     },
     "Discard" : {
-      "comment" : "Confirmation button to drop the next sensor"
+      "comment" : "Confirmation button to drop the next sensor",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verwijder"
+          }
+        }
+      }
     },
     "Discard Next Sensor" : {
-      "comment" : "Button to drop the sensor paired to take over"
+      "comment" : "Button to drop the sensor paired to take over",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verwijder volgende sensor"
+          }
+        }
+      }
     },
     "Discard Next Sensor?" : {
-      "comment" : "Title of the confirmation for dropping the next sensor"
+      "comment" : "Title of the confirmation for dropping the next sensor",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Volgende sensor verwijderen?"
+          }
+        }
+      }
     },
     "Do not let a Dexcom app use this sensor from now on. A sensor works with only one app at a time." : {
       "comment" : "Reminder on the pairing success screen",
@@ -2802,7 +2866,15 @@
       }
     },
     "Failed" : {
-      "comment" : "Row label for when the previous sensor failed"
+      "comment" : "Row label for when the previous sensor failed",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mislukt"
+          }
+        }
+      }
     },
     "Fingersticks only" : {
       "comment" : "Calibration advice heading: fingersticks only",
@@ -3580,7 +3652,15 @@
       }
     },
     "How to Calibrate" : {
-      "comment" : "Calibration how-page: navigation title and header text"
+      "comment" : "Calibration how-page: navigation title and header text",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zo kalibreer je"
+          }
+        }
+      }
     },
     "I've Removed It" : {
       "comment" : "Button title to confirm the Dexcom app was deleted or offloaded",
@@ -4522,7 +4602,15 @@
       }
     },
     "Next Sensor" : {
-      "comment" : "Row label for a sensor paired while the current one still reads"
+      "comment" : "Row label for a sensor paired while the current one still reads",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Volgende sensor"
+          }
+        }
+      }
     },
     "Next reading" : {
       "localizations" : {
@@ -4680,7 +4768,15 @@
       }
     },
     "OK" : {
-      "comment" : "Alert acknowledgment button label"
+      "comment" : "Alert acknowledgment button label",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
+          }
+        }
+      }
     },
     "OPTION %d" : {
       "comment" : "Label numbering a way to stop the Dexcom app (1: number)",
@@ -4727,7 +4823,15 @@
       }
     },
     "Once accepted, the sensor applies the calibration over the next couple of readings, so the change does not show at once. Do not calibrate again to chase it." : {
-      "comment" : "Calibration advice: applying"
+      "comment" : "Calibration advice: applying",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Na acceptatie verwerkt de sensor de kalibratie over de volgende paar metingen, dus je ziet het verschil niet meteen. Kalibreer niet opnieuw om het te versnellen."
+          }
+        }
+      }
     },
     "Only when glucose is stable" : {
       "comment" : "Calibration advice heading: stability",
@@ -5077,7 +5181,15 @@
       }
     },
     "Read Before Calibrating" : {
-      "comment" : "Button on the calibration entry page that opens the full advice"
+      "comment" : "Button on the calibration entry page that opens the full advice",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lees dit voor je kalibreert"
+          }
+        }
+      }
     },
     "Read on Apple Watch" : {
       "localizations" : {
@@ -5097,7 +5209,15 @@
       "comment" : "Toggle for the watch reading the G7 directly"
     },
     "Readings adjust gradually" : {
-      "comment" : "Calibration advice heading: applying"
+      "comment" : "Calibration advice heading: applying",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Waarden passen zich geleidelijk aan"
+          }
+        }
+      }
     },
     "Region" : {
       "comment" : "Share sign-in server picker label",
@@ -6619,7 +6739,15 @@
       }
     },
     "Sensor Issue" : {
-      "comment" : "Last reading row text while the sensor reports a temporary issue\nSettings warning title while the sensor reports a temporary issue"
+      "comment" : "Last reading row text while the sensor reports a temporary issue\nSettings warning title while the sensor reports a temporary issue",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Probleem met de sensor"
+          }
+        }
+      }
     },
     "Sensor Paired" : {
       "comment" : "Title of the pairing success screen",
@@ -7295,7 +7423,15 @@
       }
     },
     "Sent at the next reading" : {
-      "comment" : "Calibration advice heading: when it is sent"
+      "comment" : "Calibration advice heading: when it is sent",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verstuurd bij de volgende meting"
+          }
+        }
+      }
     },
     "Serial Number" : {
       "comment" : "title for g7 settings row showing the sensor serial number",
@@ -7320,7 +7456,15 @@
       }
     },
     "Session Ended" : {
-      "comment" : "Row label for when the previous sensor's session ended"
+      "comment" : "Row label for when the previous sensor's session ended",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sessie beëindigd"
+          }
+        }
+      }
     },
     "Session Length" : {
       "comment" : "Row label for the sensor's session length",
@@ -7654,13 +7798,37 @@
       }
     },
     "Stop Current Sensor" : {
-      "comment" : "Button to stop reading the current sensor"
+      "comment" : "Button to stop reading the current sensor",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stop huidige sensor"
+          }
+        }
+      }
     },
     "Stop Current Sensor?" : {
-      "comment" : "Title of the confirmation for stopping the current sensor"
+      "comment" : "Title of the confirmation for stopping the current sensor",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Huidige sensor stoppen?"
+          }
+        }
+      }
     },
     "Stop Sensor" : {
-      "comment" : "Confirmation button to stop the current sensor"
+      "comment" : "Confirmation button to stop the current sensor",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stop sensor"
+          }
+        }
+      }
     },
     "Stop the %@ App" : {
       "comment" : "Title of the settings warning when a Dexcom app is installed in direct mode (1: app name)",
@@ -7674,7 +7842,15 @@
       }
     },
     "Stopped" : {
-      "comment" : "Row label for when the user stopped the previous sensor"
+      "comment" : "Row label for when the user stopped the previous sensor",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gestopt"
+          }
+        }
+      }
     },
     "Switch to the Dexcom App" : {
       "comment" : "Confirmation button to switch back to the Dexcom app's session",
@@ -7721,10 +7897,26 @@
       }
     },
     "The %@ is factory calibrated and does not need calibrating. Calibrating tells the sensor to trust your meter over itself, so it is only worth doing when a small, steady offset has been there for hours and you have confirmed it with more than one fingerstick." : {
-      "comment" : "Calibration advice: calibration is optional (1: sensor model, e.g. G7)"
+      "comment" : "Calibration advice: calibration is optional (1: sensor model, e.g. G7)",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De %@ is in de fabriek gekalibreerd en hoeft niet gekalibreerd te worden. Met kalibreren vertel je de sensor je meter meer te vertrouwen dan zichzelf. Doe het daarom alleen als er al uren een klein, vast verschil is en je dat met meer dan één vingerprik hebt bevestigd."
+          }
+        }
+      }
     },
     "The %@ is factory calibrated. Calibrate only when glucose is steady." : {
-      "comment" : "Calibration entry: caution shown every time (1: sensor model, e.g. G7)"
+      "comment" : "Calibration entry: caution shown every time (1: sensor model, e.g. G7)",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De %@ is in de fabriek gekalibreerd. Kalibreer alleen als je glucose stabiel is."
+          }
+        }
+      }
     },
     "The G7 integration raises these itself and delivers them as %1$@ notifications:" : {
       "comment" : "Sensor alerts paragraph of the alerts hand-off page (1: appName)",
@@ -7771,7 +7963,15 @@
       }
     },
     "The current sensor stays in use. Pair the new sensor again to have it take over." : {
-      "comment" : "Message of the confirmation for dropping the next sensor"
+      "comment" : "Message of the confirmation for dropping the next sensor",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De huidige sensor blijft in gebruik. Koppel de nieuwe sensor opnieuw om hem het te laten overnemen."
+          }
+        }
+      }
     },
     "The meter value is %1$@ from the sensor reading. A gap this large is usually temporary, and calibrating to it makes a large correction that swings the readings the other way once the cause passes. Wait and check again; keep any calibration within %2$@ of the reading, or replace the sensor if the gap stays this large." : {
       "comment" : "Message of the large difference alert (1: difference with unit, 2: recommended limit with unit)",
@@ -7785,10 +7985,26 @@
       }
     },
     "The sensor checks every calibration and can turn one down, for example when the value is too far from its own reading. The settings screen shows whether it was accepted and, if not, why." : {
-      "comment" : "Calibration advice: refusals"
+      "comment" : "Calibration advice: refusals",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De sensor controleert elke kalibratie en kan er een weigeren, bijvoorbeeld als de waarde te ver van zijn eigen meting ligt. Het instellingenscherm laat zien of hij is geaccepteerd en, zo niet, waarom."
+          }
+        }
+      }
     },
     "The sensor connects for a few seconds about every five minutes, and the calibration goes with the next connection. If the sensor has not connected within five minutes, the calibration is dropped and you can enter it again. Until it is sent you can cancel it from the settings screen." : {
-      "comment" : "Calibration advice: when it is sent"
+      "comment" : "Calibration advice: when it is sent",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De sensor maakt ongeveer elke vijf minuten een paar seconden verbinding, en de kalibratie gaat mee met de volgende verbinding. Is er binnen vijf minuten geen verbinding, dan vervalt de kalibratie en kun je hem opnieuw invoeren. Tot hij is verstuurd kun je hem annuleren in het instellingenscherm."
+          }
+        }
+      }
     },
     "The sensor connects for a few seconds around each reading, so the calibration is sent at the next one, within about five minutes. Until then you can cancel it from the settings screen." : {
       "comment" : "Calibration entry footer: when the value is sent",
@@ -7802,7 +8018,15 @@
       }
     },
     "The sensor is no longer read. Pair a new sensor to get readings again." : {
-      "comment" : "Message of the stop confirmation without a next sensor"
+      "comment" : "Message of the stop confirmation without a next sensor",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De sensor wordt niet meer uitgelezen. Koppel een nieuwe sensor om weer waarden te krijgen."
+          }
+        }
+      }
     },
     "The sensor is reporting a temporary problem and is not sending glucose readings. They usually come back on their own, which can take up to 3 hours; you do not need to remove the sensor. Use a meter for treatment decisions until they do." : {
       "localizations" : {
@@ -7822,7 +8046,15 @@
       "comment" : "Settings warning body while the sensor reports a temporary issue"
     },
     "The sensor may refuse it" : {
-      "comment" : "Calibration advice heading: refusals"
+      "comment" : "Calibration advice heading: refusals",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De sensor kan hem weigeren"
+          }
+        }
+      }
     },
     "The sensor refuses calibrations during warmup, and readings are still settling for the first 12 to 24 hours. Give it a day before deciding it is off." : {
       "comment" : "Calibration advice: timing",
@@ -7892,7 +8124,15 @@
       }
     },
     "This sensor is less than a day old, and its readings may still be settling." : {
-      "comment" : "Calibration entry warning: sensor in its first day"
+      "comment" : "Calibration entry warning: sensor in its first day",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deze sensor is nog geen dag oud; de waarden kunnen nog wat schommelen."
+          }
+        }
+      }
     },
     "Time" : {
       "comment" : "Field label",

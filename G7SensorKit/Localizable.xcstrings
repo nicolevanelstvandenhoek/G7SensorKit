@@ -397,7 +397,15 @@
       }
     },
     "Enter its pairing code in the Dexcom G7 settings so the watch can read it without your phone. The code is shown in the Dexcom app." : {
-      "comment" : "Alert body asking for a new G7's pairing code for the watch"
+      "comment" : "Alert body asking for a new G7's pairing code for the watch",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voer de koppelcode in bij de Dexcom G7-instellingen, zodat de Watch de sensor zonder je telefoon kan uitlezen. De code staat in de Dexcom-app."
+          }
+        }
+      }
     },
     "Glucose data is unavailable" : {
       "comment" : "Error description for unreliable state",
@@ -566,13 +574,37 @@
       }
     },
     "Looking for your sensor. Keep the app open; this takes about 5 minutes. If your watch asks to pair with the sensor, accept." : {
-      "comment" : "Watch note while it searches for a G7 it has never connected to"
+      "comment" : "Watch note while it searches for a G7 it has never connected to",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Je sensor wordt gezocht. Houd de app open; dit duurt ongeveer 5 minuten. Vraagt je Watch om met de sensor te koppelen, sta het dan toe."
+          }
+        }
+      }
     },
     "New Sensor %1$@" : {
-      "comment" : "Alert title asking for a new G7's pairing code for the watch (1: sensor name)"
+      "comment" : "Alert title asking for a new G7's pairing code for the watch (1: sensor name)",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nieuwe sensor %1$@"
+          }
+        }
+      }
     },
     "Next Sensor %1$@ Failed" : {
-      "comment" : "Alert title when the sensor paired to take over failed (1: sensor name)"
+      "comment" : "Alert title when the sensor paired to take over failed (1: sensor name)",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Volgende sensor %1$@ is mislukt"
+          }
+        }
+      }
     },
     "No Sensor Readings" : {
       "comment" : "Alert title for signal loss",
@@ -707,10 +739,26 @@
       }
     },
     "Sensor Failed" : {
-      "comment" : "Alert title for a failed sensor"
+      "comment" : "Alert title for a failed sensor",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sensor mislukt"
+          }
+        }
+      }
     },
     "Sensor Pairing Not Finished" : {
-      "comment" : "Alert title when a G7 pairing's Bluetooth bond did not complete"
+      "comment" : "Alert title when a G7 pairing's Bluetooth bond did not complete",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Koppelen van de sensor niet afgerond"
+          }
+        }
+      }
     },
     "Sensor Session Ended" : {
       "comment" : "Alert title at the end of the sensor grace period",
@@ -724,7 +772,15 @@
       }
     },
     "Sensor code needed for %1$@. Enter it in the Dexcom G7 settings on your phone; it is shown in the Dexcom app." : {
-      "comment" : "Watch note when the watch has no pairing code for the G7 (1: sensor name)"
+      "comment" : "Watch note when the watch has no pairing code for the G7 (1: sensor name)",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sensorcode nodig voor %1$@. Voer hem in bij de Dexcom G7-instellingen op je telefoon; hij staat in de Dexcom-app."
+          }
+        }
+      }
     },
     "Sensor expired" : {
       "comment" : "The description of sensor algorithm state when sensor is expired.",
@@ -1661,7 +1717,15 @@
       }
     },
     "The current sensor stays in use. Discard the failed sensor in the Dexcom G7 settings and pair a new one." : {
-      "comment" : "Alert body when the sensor paired to take over failed"
+      "comment" : "Alert body when the sensor paired to take over failed",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De huidige sensor blijft in gebruik. Verwijder de mislukte sensor in de Dexcom G7-instellingen en koppel een nieuwe."
+          }
+        }
+      }
     },
     "The pairing code is the 4-digit number printed on the sensor applicator." : {
       "comment" : "Pairing failure reason for a malformed G7 pairing code",
@@ -1675,7 +1739,15 @@
       }
     },
     "The pairing code was right, but pairing could not finish with the app in the background. Open the app and keep it open until a glucose reading shows, and accept the Bluetooth pairing request if one appears." : {
-      "comment" : "Alert body when a G7 pairing's Bluetooth bond did not complete"
+      "comment" : "Alert body when a G7 pairing's Bluetooth bond did not complete",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De koppelcode klopte, maar het koppelen kon niet worden afgerond terwijl de app op de achtergrond stond. Open de app en houd hem open tot er een glucosewaarde verschijnt, en accepteer het Bluetooth-koppelverzoek als dat verschijnt."
+          }
+        }
+      }
     },
     "The sensor accepted the pairing code but refused the connection." : {
       "comment" : "Error description for a G7 sensor rejecting an authenticated connection with no reason given",
@@ -1711,7 +1783,15 @@
       }
     },
     "The sensor no longer recognizes this phone. Pair it again with its code." : {
-      "comment" : "Error description when a G7 sensor no longer honors the saved key and no pairing code is available"
+      "comment" : "Error description when a G7 sensor no longer honors the saved key and no pairing code is available",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De sensor herkent deze telefoon niet meer. Koppel hem opnieuw met de code."
+          }
+        }
+      }
     },
     "The sensor refused to connect. It may be in use by another phone or app. Open the CGM settings for details." : {
       "comment" : "Alert body when the sensor refuses authentication",
