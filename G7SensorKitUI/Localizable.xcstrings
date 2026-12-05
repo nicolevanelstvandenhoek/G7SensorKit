@@ -8307,7 +8307,15 @@
       }
     },
     "Transmitter Failed" : {
-      "comment" : "Row label for when the previous sensor's transmitter was first seen to have failed"
+      "comment" : "Row label for when the previous sensor's transmitter was first seen to have failed",
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zender defect"
+          }
+        }
+      }
     },
     "Trend" : {
       "comment" : "Field label",
