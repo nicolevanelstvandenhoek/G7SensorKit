@@ -66,6 +66,7 @@ public class G7CGMManager: CGMManager {
             g7StateObservers.forEach { (observer) in
                 observer.g7StateDidUpdate(newValue)
             }
+            notifyStatusObservers()
         }
 
         return returnType
@@ -91,6 +92,11 @@ public class G7CGMManager: CGMManager {
     }
 
     private let g7StateObservers = WeakSynchronizedSet<G7StateObserver>()
+
+    private let statusObservers = WeakSynchronizedSet<CGMManagerStatusObserver>()
+
+    /// What status observers were last told: they hear only of a change.
+    private let lockedReportedStatus = Locked<(status: CGMManagerStatus, searching: Bool, note: String?)?>(nil)
 
     public weak var cgmManagerDelegate: CGMManagerDelegate? {
         get {
@@ -204,7 +210,7 @@ public class G7CGMManager: CGMManager {
         case .connecting, .warmup, .ok, .gracePeriod:
             hasValidSensorSession = true
         }
-        return CGMManagerStatus(hasValidSensorSession: hasValidSensorSession, device: device)
+        return CGMManagerStatus(hasValidSensorSession: hasValidSensorSession, lastCommunicationDate: lastConnect, device: device)
     }
 
     public var lifecycleState: G7SensorLifecycleState {
@@ -305,10 +311,6 @@ public class G7CGMManager: CGMManager {
         self.init(state: state, sensor: sensor)
         sensor.needsVersionInfo = state.extendedVersion == nil || state.transmitterVersion == nil
     }
-
-    /// Posted on the main queue when `needsCodeForSensor` or `isSearchingForSensor` changes; the
-    /// object is the manager.
-    public static let statusDidChange = Notification.Name("G7CGMManagerStatusDidChange")
 
     /// The sensor a direct connection would reach without a pairing code or key; nil once one exists.
     public var needsCodeForSensor: String? { sensor.needsCodeForSensor }
@@ -505,6 +507,8 @@ public class G7CGMManager: CGMManager {
             "## G7CGMManager",
             "sensorID: \(String(describing: state.sensorID))",
             "activatedAt: \(String(describing: state.activatedAt))",
+            "transmitterVersion: \(String(describing: state.transmitterVersion))",
+            "extendedVersion: \(String(describing: state.extendedVersion))",
             "latestReading: \(String(describing: state.latestReading))",
             "latestReadingTimestamp: \(String(describing: state.latestReadingTimestamp))",
             "latestConnect: \(String(describing: state.latestConnect))",
@@ -547,12 +551,6 @@ public class G7CGMManager: CGMManager {
 
     public var appURL: URL? {
         return nil
-    }
-
-    /// For a wake that is not the sensor's own (on the watch, each context from the phone): makes sure
-    /// a connect is standing or a scan running. No effect on the phone.
-    public func recheckAcquisition() {
-        sensor.recheckAcquisition()
     }
 
     public func scanForNewSensor() {
@@ -1032,6 +1030,31 @@ extension G7CGMManager {
     public func removeStateObserver(_ observer: G7StateObserver) {
         g7StateObservers.removeElement(observer)
     }
+
+    // MARK: - CGMManagerStatusObserver
+
+    public func addStatusObserver(_ observer: CGMManagerStatusObserver, queue: DispatchQueue) {
+        statusObservers.insert(observer, queue: queue)
+    }
+
+    public func removeStatusObserver(_ observer: CGMManagerStatusObserver) {
+        statusObservers.removeElement(observer)
+    }
+
+    /// On a change of the status, or of the search or the note, which live in the sensor.
+    private func notifyStatusObservers() {
+        let status = cgmManagerStatus
+        let reported = (status: status, searching: isSearchingForSensor, note: shortStatusNote)
+        var changed = false
+        lockedReportedStatus.mutate { last in
+            if let previous = last, previous.status == reported.status,
+               previous.searching == reported.searching, previous.note == reported.note { return }
+            last = reported
+            changed = true
+        }
+        guard changed else { return }
+        statusObservers.forEach { $0.cgmManager(self, didUpdate: status) }
+    }
 }
 
 extension G7CGMManager: G7SensorDelegate {
@@ -1111,9 +1134,7 @@ extension G7CGMManager: G7SensorDelegate {
     }
 
     public func sensorStatusDidChange(_ sensor: G7Sensor) {
-        DispatchQueue.main.async {
-            NotificationCenter.default.post(name: G7CGMManager.statusDidChange, object: self)
-        }
+        notifyStatusObservers()
     }
 
     public func sensorDidInvalidateSharedKey(_ sensor: G7Sensor) {
@@ -1677,7 +1698,7 @@ extension G7GlucoseMessage: GlucoseDisplayable {
     }
 }
 
-extension G7CGMManager: DeviceConfigurationSharing {
+extension G7CGMManager: ShareableDeviceControl {
     public func exportConfiguration() -> SharedDeviceConfiguration {
         SharedDeviceConfiguration(managerIdentifier: pluginIdentifier, asOf: Date(), state: state.sharedState)
     }
@@ -1685,6 +1706,18 @@ extension G7CGMManager: DeviceConfigurationSharing {
     /// The user's Read on Apple Watch setting.
     public var isConfigurationSharingEnabled: Bool { isWatchDirectReadEnabled }
 
+    /// The controller that passed this manager its configuration moved to a different sensor or code:
+    /// take it on here, as a pairing does on the phone, keeping the session and its central.
+    /// A manager the user set up on this device keeps its own sensor.
+    public func adoptConfiguration(_ configuration: SharedDeviceConfiguration) {
+        guard state.configuredByAnotherController else { return }
+        cancelSuspectedSessionEndScan()
+        let newState = mutateState { state in
+            state = G7CGMManagerState.adopted(from: configuration.state)
+        }
+        logDeviceCommunication("The phone's sensor changed to \(newState.sensorID ?? "an unnamed sensor"); following it on the same connection", type: .connection)
+        sensor.switchSensor(credentials: newState.sensorCredentials)
+    }
 }
 
 /// The standby session's delegate: its readings decide the switch, everything else goes to the

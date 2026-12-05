@@ -6717,7 +6717,7 @@
       }
     },
     "Sensor Failed" : {
-      "comment" : "Title of the failure notice on the previous sensor page",
+      "comment" : "Row label for when the previous sensor was first seen to have failed",
       "localizations" : {
         "nl" : {
           "stringUnit" : {
@@ -8305,6 +8305,9 @@
           }
         }
       }
+    },
+    "Transmitter Failed" : {
+      "comment" : "Row label for when the previous sensor's transmitter was first seen to have failed"
     },
     "Trend" : {
       "comment" : "Field label",
